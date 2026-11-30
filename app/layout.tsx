@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { copy } from "@/data/copy";
 import { SITE_URL, EMAIL, GITHUB, LINKEDIN } from "@/data/links";
 
@@ -76,6 +77,30 @@ const websiteSchema = {
   publisher: { "@id": `${SITE_URL}/#person` },
 };
 
+// The business entity. Directory and LinkedIn profile URLs go in sameAs as they go live,
+// so Google and AI tools tie them to one business.
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#business`,
+  name: "Ali Hasan Sheikh",
+  description: copy.meta.description,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/ali-portrait.jpg`,
+  logo: `${SITE_URL}/apple-icon.png`,
+  email: EMAIL,
+  founder: { "@id": `${SITE_URL}/#person` },
+  foundingDate: "2026",
+  address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
+  areaServed: [
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "Place", name: "Europe" },
+    { "@type": "Place", name: "Gulf Cooperation Council" },
+  ],
+  knowsLanguage: "en",
+  sameAs: [LINKEDIN, GITHUB],
+};
+
 // Runs before first paint: skip the greeting if it already played in this tab.
 const introScript = `try{if(sessionStorage.getItem('intro-seen'))document.documentElement.setAttribute('data-intro-seen','')}catch(e){}`;
 
@@ -93,9 +118,10 @@ export default function RootLayout({
       <body className={archivo.variable}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, websiteSchema]) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, websiteSchema, businessSchema]) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );

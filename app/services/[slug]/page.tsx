@@ -93,6 +93,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <InnerHeader
         crumbs={[{ label: "Home", href: "/" }, { label: section.name, href: section.href }, { label: s.nav_label }]}
+        current={`/services/${s.slug}`}
       >
         <h1 className="mt-8 max-w-4xl text-[2.3rem] font-[450] leading-[1.08] tracking-[-0.025em] sm:text-[3.6rem]">
           {s.h1}

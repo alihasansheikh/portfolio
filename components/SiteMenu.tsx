@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion, AnimatePresence } from "motion/react";
+import { ChevronDown } from "lucide-react";
 import Magnet from "@/components/ui/magnet";
 import { cn } from "@/lib/utils";
 import { EMAIL, WHATSAPP, LINKEDIN, GITHUB } from "@/data/links";
@@ -13,6 +14,8 @@ import type { SiteCopy } from "@/data/copy";
 export default function SiteMenu({ header, nav }: { header: SiteCopy["header"]; nav: SiteCopy["nav"] }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [sub, setSub] = useState(false);
+  const subId = useId();
   const target = useRef<string | null>(null);
 
   useEffect(() => {
@@ -23,7 +26,13 @@ export default function SiteMenu({ header, nav }: { header: SiteCopy["header"]; 
   }, []);
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setSub(false);
+        setOpen(next);
+      }}
+    >
       <div
         className={cn(
           "fixed right-4 top-4 z-[70] transition-[opacity,transform,visibility] duration-300 sm:right-8 sm:top-6 motion-reduce:transition-none",
@@ -87,7 +96,7 @@ export default function SiteMenu({ header, nav }: { header: SiteCopy["header"]; 
               }}
             >
               <motion.div
-                className="on-dark fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-[#141517] px-8 pb-10 pt-28 text-white sm:px-14"
+                className="on-dark fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain bg-[#141517] px-8 pb-10 pt-28 text-white sm:px-14"
                 initial={{ x: "100%" }}
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
@@ -111,6 +120,60 @@ export default function SiteMenu({ header, nav }: { header: SiteCopy["header"]; 
                   <ul className="mt-8 space-y-1">
                     {nav.map((item) => (
                       <li key={item.href}>
+                        {item.children ? (
+                          <>
+                            {/* Tap to show the service pages; they stay hidden until asked for. */}
+                            <button
+                              type="button"
+                              aria-expanded={sub}
+                              aria-controls={subId}
+                              onClick={() => setSub((v) => !v)}
+                              className="group flex w-full items-center gap-4 py-2 text-left text-[2.5rem] leading-tight tracking-tight sm:text-5xl"
+                            >
+                              <span
+                                aria-hidden
+                                className={cn(
+                                  "size-2.5 rounded-full bg-white transition-transform duration-300 group-hover:scale-100 group-focus-visible:scale-100",
+                                  sub ? "scale-100" : "scale-0",
+                                )}
+                              />
+                              {item.label}
+                              <ChevronDown
+                                aria-hidden
+                                strokeWidth={1.5}
+                                className={cn("size-8 text-dark-soft transition-transform duration-300", sub && "rotate-180")}
+                              />
+                            </button>
+                            <AnimatePresence initial={false}>
+                              {sub && (
+                                <motion.ul
+                                  id={subId}
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                  className="overflow-hidden pl-[1.625rem]"
+                                >
+                                  {item.children.map((child) => (
+                                    <li key={child.label}>
+                                      <a
+                                        href={child.href}
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          target.current = child.href;
+                                          setOpen(false);
+                                        }}
+                                        className="flex min-h-11 items-center text-xl text-dark-soft transition-colors hover:text-white focus-visible:text-white"
+                                      >
+                                        {child.label}
+                                      </a>
+                                    </li>
+                                  ))}
+                                </motion.ul>
+                              )}
+                            </AnimatePresence>
+                          </>
+                        ) : (
                         <a
                           href={item.href}
                           onClick={(e) => {
@@ -126,6 +189,7 @@ export default function SiteMenu({ header, nav }: { header: SiteCopy["header"]; 
                           />
                           {item.label}
                         </a>
+                        )}
                       </li>
                     ))}
                   </ul>

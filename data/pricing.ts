@@ -1,6 +1,6 @@
 // Starting prices in GBP, from the owner's positioning doc (offer ladder). Every job still
 // gets a written, fixed quote before work starts; these are the published starting points.
-// Same copy rules as copy.ts. Drafted 1 Dec 2026.
+// Same copy rules as copy.ts. Website tiers and founding offer approved by the owner 1 Dec 2026.
 
 import type { NeedValue } from "@/data/copy";
 

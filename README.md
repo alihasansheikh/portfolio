@@ -1,4 +1,4 @@
-# alihasansheikh.com — portfolio
+# alihasan.co.uk: portfolio and sales site
 
 Backend engineer portfolio. Next.js 15 · TypeScript · Tailwind CSS 4. The site itself is a work sample: clean components, typed data layer, semantic HTML, JSON-LD, reduced-motion support.
 
@@ -15,16 +15,19 @@ Open http://localhost:3000.
 
 | What | File |
 |---|---|
-| Case studies, metrics, stack lists | `data/projects.ts` |
-| Email / WhatsApp / GitHub / LinkedIn links | top of `app/page.tsx` |
-| Headline, about copy | `app/page.tsx` |
-| Colors, fonts, chips | `app/globals.css` |
-| SEO title/description, JSON-LD | `app/layout.tsx` |
+| All home-page copy, nav, FAQ | `data/copy.ts` |
+| Service and industry pages | `data/services.ts` |
+| Prices | `data/pricing.ts` |
+| Guides (articles) | `data/guides.ts` |
+| Email / WhatsApp / GitHub / LinkedIn links, site URL | `data/links.ts` |
+| Site-wide SEO and JSON-LD | `app/layout.tsx` |
+| AI-readable summary | `public/llms.txt` |
 | CV download | replace `public/cv.pdf` |
 
-Note: contact email is set to `ali@alihasansheikh.com`. Until that mailbox exists (Spacemail), swap in your Gmail at the top of `app/page.tsx` so the button works.
+Contact email is `ali@alihasan.co.uk` (Spacemail). The contact form sends to the Vercel env `CONTACT_TO`.
+alihasansheikh.com redirects to alihasan.co.uk (see `next.config.ts`).
 
-Also update the BuilderConnect GitHub link in `data/projects.ts` to point at the actual repo (it currently points at your profile).
+After a deploy that adds or changes pages, run `node scripts/indexnow.mjs` to ping Bing and other IndexNow engines.
 
 ## Deploy (free)
 

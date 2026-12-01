@@ -1,5 +1,6 @@
 import { copy } from "@/data/copy";
 import SiteMenu from "@/components/SiteMenu";
+import NavDropdown from "@/components/NavDropdown";
 
 // Grey header for inner pages: the mark, the same nav as the home page, a breadcrumb and the
 // page title. Section links point back to the home page. On phones the nav is the round menu
@@ -10,15 +11,20 @@ export default function InnerHeader({
   children,
 }: {
   crumbs: { label: string; href?: string }[];
-  /** href from copy.nav of the page being shown, e.g. "/pricing", to mark it as current. */
+  /** Path of the page being shown, e.g. "/pricing" or "/services/business-websites", to mark it as current. */
   current?: string;
   children: React.ReactNode;
 }) {
-  const links = copy.nav.map((l) => ({ ...l, to: l.href.startsWith("/") ? l.href : `/${l.href}` }));
+  const abs = (href: string) => (href.startsWith("/") ? href : `/${href}`);
+  const links = copy.nav.map((l) => ({
+    ...l,
+    to: abs(l.href),
+    children: l.children?.map((c) => ({ ...c, href: abs(c.href) })),
+  }));
   return (
     <header className="on-stone bg-stone text-ink">
-      <SiteMenu header={copy.header} nav={links.map((l) => ({ label: l.label, href: l.to }))} />
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-6 text-base font-medium sm:px-14 sm:py-8">
+      <SiteMenu header={copy.header} nav={links.map((l) => ({ label: l.label, href: l.to, children: l.children }))} />
+      <div className="relative z-30 mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-6 text-base font-medium sm:px-14 sm:py-8">
         <a href="/" className="inline-flex min-h-11 shrink-0 items-center">
           {copy.header.mark}
         </a>
@@ -28,6 +34,9 @@ export default function InnerHeader({
               const here = l.href === current;
               return (
                 <li key={l.href}>
+                  {l.children ? (
+                    <NavDropdown label={l.label} items={l.children} current={current} />
+                  ) : (
                   <a
                     href={l.to}
                     aria-current={here ? "page" : undefined}
@@ -39,6 +48,7 @@ export default function InnerHeader({
                       className={`absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-300 group-hover:scale-100 ${here ? "scale-100" : "scale-0"}`}
                     />
                   </a>
+                  )}
                 </li>
               );
             })}

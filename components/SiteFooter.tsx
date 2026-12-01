@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { GITHUB, LINKEDIN } from "@/data/links";
 import type { SiteCopy } from "@/data/copy";
-import { servicePages } from "@/data/services";
+import { industryPages, servicePages } from "@/data/services";
 
 function useClock(timeZone: string, zoneName?: string) {
   const [time, setTime] = useState<string | null>(null);
@@ -56,6 +56,18 @@ export default function SiteFooter({ copy }: { copy: SiteCopy["footer"] }) {
                   </a>
                 </li>
               ))}
+            </ul>
+            <p className={`${label} mt-6`}>Who I work with</p>
+            <ul className="mt-1">
+              {industryPages.map((s) => (
+                <li key={s.slug}>
+                  <a className="inline-flex min-h-9 items-center hover:underline" href={`/services/${s.slug}`}>
+                    {s.nav_label}
+                  </a>
+                </li>
+              ))}
+              <li><a className="inline-flex min-h-9 items-center hover:underline" href="/pricing">Prices</a></li>
+              <li><a className="inline-flex min-h-9 items-center hover:underline" href="/guides">Guides</a></li>
             </ul>
           </nav>
           <div>

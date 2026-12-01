@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { servicePages } from "@/data/services";
+import { allServicePages } from "@/data/services";
 import InnerHeader from "@/components/InnerHeader";
 
 export const metadata: Metadata = {
@@ -22,11 +22,17 @@ export default function NotFound() {
           <li>
             <a className="underline underline-offset-4" href="/">Home</a>
           </li>
-          {servicePages.map((s) => (
+          {allServicePages.map((s) => (
             <li key={s.slug}>
               <a className="underline underline-offset-4" href={`/services/${s.slug}`}>{s.nav_label}</a>
             </li>
           ))}
+          <li>
+            <a className="underline underline-offset-4" href="/pricing">Prices</a>
+          </li>
+          <li>
+            <a className="underline underline-offset-4" href="/guides">Guides</a>
+          </li>
           <li>
             <a className="underline underline-offset-4" href="/#contact">Contact</a>
           </li>

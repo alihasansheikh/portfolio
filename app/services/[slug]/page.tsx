@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { copy } from "@/data/copy";
-import { servicePages } from "@/data/services";
+import { allServicePages, industryPages, servicePages } from "@/data/services";
 import { SITE_URL } from "@/data/links";
 import MotionRoot from "@/components/MotionRoot";
 import InnerHeader from "@/components/InnerHeader";
@@ -15,12 +15,12 @@ type Params = { slug: string };
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
-  return servicePages.map((s) => ({ slug: s.slug }));
+  return allServicePages.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const s = servicePages.find((x) => x.slug === slug);
+  const s = allServicePages.find((x) => x.slug === slug);
   if (!s) return {};
   const path = `/services/${s.slug}`;
   return {
@@ -41,13 +41,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const s = servicePages.find((x) => x.slug === slug);
+  const s = allServicePages.find((x) => x.slug === slug);
   if (!s) notFound();
   const url = `${SITE_URL}/services/${s.slug}`;
   const cases = s.work
     .map((w) => copy.work.cases.find((c) => c.slug === w))
     .filter((c): c is (typeof copy.work.cases)[number] => !!c);
   const others = servicePages.filter((x) => x.slug !== s.slug);
+  const isIndustry = industryPages.some((x) => x.slug === s.slug);
+  const section = isIndustry
+    ? { name: "Who I work with", href: "/#work" }
+    : { name: "Services", href: "/#services" };
   const cta = copy.work.page.cta_button;
 
   const jsonLd = [
@@ -56,7 +60,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/#services` },
+        { "@type": "ListItem", position: 2, name: section.name, item: `${SITE_URL}${section.href}` },
         { "@type": "ListItem", position: 3, name: s.nav_label, item: url },
       ],
     },
@@ -88,7 +92,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     <MotionRoot>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <InnerHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/#services" }, { label: s.nav_label }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: section.name, href: section.href }, { label: s.nav_label }]}
       >
         <h1 className="mt-8 max-w-4xl text-[2.3rem] font-[450] leading-[1.08] tracking-[-0.025em] sm:text-[3.6rem]">
           {s.h1}

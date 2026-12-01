@@ -337,3 +337,145 @@ export const servicePages: ServicePage[] = [
 ];
 
 export const servicePageFor = (id: ServiceId) => servicePages.find((s) => s.service === id);
+
+// Pages for the two kinds of business the outreach targets first. Same rules as above.
+// They build on the two case studies and describe what is offered, not invented results.
+// Drafted 1 Dec 2026.
+export const industryPages: ServicePage[] = [
+  {
+    slug: "removals-crm-software",
+    need: "systems",
+    service: "systems",
+    nav_label: "Removals companies",
+    seo_title: "Removals CRM software built for your company · UK",
+    seo_description:
+      "A removals CRM built around how your company quotes, books and invoices moves. Quotes from a link, jobs and storage in one place, fixed price, you own the code.",
+    h1: "Removals CRM software, built around how your company works",
+    intro:
+      "Most removals firms run on a quote spreadsheet, a diary, an inbox and an invoicing tool. I build one system that joins them up, from the first enquiry to the paid invoice.",
+    signs_heading: "Sound familiar?",
+    signs: [
+      "Customers email a list of furniture, and someone retypes it into a quote.",
+      "Quotes, bookings and invoices live in different places, and numbers get copied by hand.",
+      "You find out a quote was never followed up when the customer has booked someone else.",
+      "Storage customers are tracked in a spreadsheet that one person understands.",
+      "Off-the-shelf removals software makes you work its way, not yours.",
+    ],
+    includes_heading: "What a removals system can include",
+    includes: [
+      {
+        lead: "Enquiry to quote.",
+        text: "Web enquiries land in the system with the move details filled in, ready to price.",
+      },
+      {
+        lead: "Quotes from a link.",
+        text: "Customers open and accept their quote from a private link, with no account to create.",
+      },
+      {
+        lead: "Jobs and the diary.",
+        text: "Accepted quotes become jobs with dates, crews and vehicles, without retyping.",
+      },
+      {
+        lead: "Invoices and payments.",
+        text: "Every job and invoice gets its own number, and documents go out as PDF.",
+      },
+      {
+        lead: "Storage.",
+        text: "Storage customers, units and recurring charges, tracked in the same place as moves.",
+      },
+      {
+        lead: "Every change recorded.",
+        text: "Who changed a quote, and when, so disputes are settled from the record.",
+      },
+    ],
+    built_with:
+      "Laravel and PHP with MySQL, on a server in your name. You own the code, so you are not tied to a per-user subscription.",
+    work: ["removals-system"],
+    work_note:
+      "A UK removals company runs its daily work on a system I built alone, from first quote to paid invoice. I still look after it.",
+    faq: [
+      {
+        q: "Why not use off-the-shelf removals software?",
+        a: "If one fits how you work, use it. A custom system makes sense when you are bending a tool around your process or paying for several that do not connect.",
+      },
+      {
+        q: "Can it work with our current website?",
+        a: "Yes. Your quote form can send enquiries straight into the system, whoever built the site.",
+      },
+      {
+        q: "Can we start small?",
+        a: "Yes. Most firms start with quotes and jobs, then add invoicing, storage or a customer portal once the first part is in daily use.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "A systems review that maps how you work today is from £450, and its fee comes off any build. A first working system usually starts from £4,000.",
+      },
+    ],
+  },
+  {
+    slug: "property-lead-crm",
+    need: "systems",
+    service: "systems",
+    nav_label: "Property buyers and sourcing",
+    seo_title: "CRM for UK property buyers and sourcing companies",
+    seo_description:
+      "A lead pipeline CRM for UK cash house buyers and property sourcing companies. Leads from your sites, stages that cannot be skipped, offer PDFs generated.",
+    h1: "A lead pipeline CRM for property buyers and sourcing companies",
+    intro:
+      "Most CRMs for property investors are built for the US market. I build pipelines around how your UK business qualifies, values and offers on a property, step by step.",
+    signs_heading: "Sound familiar?",
+    signs: [
+      "Leads arrive from several websites and lead providers, and some are never called back.",
+      "Deals skip steps, and nobody notices until an offer goes out wrong.",
+      "Offer letters are typed by hand from a template.",
+      "Partners or branches can see each other's leads.",
+    ],
+    includes_heading: "What a property pipeline can include",
+    includes: [
+      {
+        lead: "Leads in automatically.",
+        text: "Leads from your websites and other tools arrive in the pipeline without retyping.",
+      },
+      {
+        lead: "Stages with rules.",
+        text: "Every lead moves through the stages you set, and the system refuses a jump that breaks the rules.",
+      },
+      {
+        lead: "One board for every lead.",
+        text: "A summary view shows where every lead sits, and who owns it.",
+      },
+      {
+        lead: "Offer documents generated.",
+        text: "Offer letters come out as PDFs from the lead's own details.",
+      },
+      {
+        lead: "Each company sees its own leads.",
+        text: "Access is set by company and role, so partners only see what is theirs.",
+      },
+      {
+        lead: "Tested journeys.",
+        text: "Automated tests walk the key pipeline journeys, so changes do not break the rules.",
+      },
+    ],
+    built_with: "Laravel and PHP with MySQL, on a server in your name.",
+    work: ["property-pipeline"],
+    work_note:
+      "A UK property-buying business runs its leads through an 18-stage pipeline I built alone. I still look after it.",
+    faq: [
+      {
+        q: "We already use a CRM. Can you add to it?",
+        a: "Often, yes, if it has an API. If it is holding you back, I can explain what a move would involve before you decide.",
+      },
+      {
+        q: "Can leads come from our lead providers?",
+        a: "Usually. If a provider can send email, a webhook or a file, the lead can land in the pipeline automatically.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "A systems review that maps your pipeline is from £450, and its fee comes off any build. A first working system usually starts from £4,000.",
+      },
+    ],
+  },
+];
+
+export const allServicePages: ServicePage[] = [...servicePages, ...industryPages];

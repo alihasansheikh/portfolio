@@ -1,11 +1,24 @@
 # Ali Hasan Sheikh
 
-> Solo software developer in Karachi, Pakistan, working UK hours (9:00 to 17:30, Monday to Friday). Builds custom CRMs, client portals, job systems, automations, AI assistants and business websites for small businesses, mainly in the UK. Every job gets a fixed price before work starts, and the client owns the code, hosting and accounts.
+> Solo software developer in Karachi, Pakistan, working UK hours (9:00 to 17:30, Monday to Friday). Builds custom CRMs, quote and job systems, client portals, automations, AI assistants and business websites for small businesses, mainly in the UK, with a focus on removals companies and property buyers. Every job gets a fixed price before work starts, prices are published in GBP, and the client owns the code, hosting and accounts.
+
+## Prices (GBP, starting points)
+
+- Fit call: free, 20 minutes
+- Fix slot: from £150, half a day on one problem, no fix no fee
+- Systems review and roadmap: from £450, fee credited against a build
+- Custom CRM or job system: from £4,000, most first phases £4,000 to £12,000
+- Automation sprint: from £900; AI assistant: from £1,200
+- Care plan: £250, £450 or £800 a month
+- Full details: https://alihasan.co.uk/pricing
 
 ## Pages
 
 - [Home](https://alihasan.co.uk/): services, how it works, about, FAQ and contact form
+- [Prices](https://alihasan.co.uk/pricing)
 - [Custom CRMs, client portals and job systems](https://alihasan.co.uk/services/custom-crm-development)
+- [Removals CRM software](https://alihasan.co.uk/services/removals-crm-software): quote, job, invoice and storage systems for UK removals companies
+- [CRM for property buyers and sourcing companies](https://alihasan.co.uk/services/property-lead-crm): lead pipelines with enforced stages and generated offer PDFs
 - [Automation and AI assistants](https://alihasan.co.uk/services/business-automation)
 - [Business websites](https://alihasan.co.uk/services/business-websites)
 - [Laravel and PHP fixes, features and ongoing care](https://alihasan.co.uk/services/laravel-php-support)
@@ -14,9 +27,15 @@
 - [Property lead pipeline CRM](https://alihasan.co.uk/work/property-pipeline): an 18-stage lead pipeline for a UK property-buying business
 - [BuilderConnect](https://alihasan.co.uk/work/builderconnect): final-year university project, a construction marketplace in Spring Boot and React
 
+## Guides
+
+- [How much does a custom CRM cost a UK small business?](https://alihasan.co.uk/guides/custom-crm-cost-uk)
+- [Removals software or a custom system: how to choose](https://alihasan.co.uk/guides/removals-software-vs-custom-system)
+- [Is your website losing enquiries? 10 checks in 15 minutes](https://alihasan.co.uk/guides/website-losing-enquiries)
+
 ## Contact
 
-- Email: alihasansheikh01@gmail.com
+- Email: ali@alihasan.co.uk
 - WhatsApp: https://wa.me/923102022630
 - GitHub: https://github.com/alihasansheikh
 - LinkedIn: https://www.linkedin.com/in/alihasansheikh1

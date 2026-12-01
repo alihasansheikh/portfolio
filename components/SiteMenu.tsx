@@ -73,6 +73,10 @@ export default function SiteMenu({ header, nav }: { header: SiteCopy["header"]; 
                 if (!id) return;
                 e.preventDefault();
                 target.current = null;
+                if (!id.startsWith("#")) {
+                  window.location.assign(id);
+                  return;
+                }
                 const el = document.querySelector<HTMLElement>(id);
                 if (el) {
                   el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });

@@ -139,6 +139,7 @@ export const copy: SiteCopy = {
     { label: "Work", href: "#work" },
     { label: "How it works", href: "#process" },
     { label: "About", href: "#about" },
+    { label: "Prices", href: "/pricing" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
@@ -352,7 +353,7 @@ export const copy: SiteCopy = {
     items: [
       {
         q: "How much will it cost?",
-        a: "Every job gets a fixed price before I start. Small jobs are priced in my first reply. Bigger builds get a short call, then a written scope and price.",
+        a: "Every job gets a fixed price before I start. A half-day fix starts at £150, a systems review at £450, a custom system at £4,000 and care plans at £250 a month. The full list is on the prices page.",
       },
       {
         q: "Where are you, and when are you around?",
@@ -406,9 +407,9 @@ export const copy: SiteCopy = {
     sending: "Sending…",
     success_title: "Thanks, it has arrived.",
     success_text:
-      "I will reply from alihasansheikh01@gmail.com within one working day. If it cannot wait, message me on WhatsApp.",
+      "I will reply from ali@alihasan.co.uk within one working day. If it cannot wait, message me on WhatsApp.",
     error_text:
-      "That did not send, but your message is still in the form. Email alihasansheikh01@gmail.com or message me on WhatsApp instead.",
+      "That did not send, but your message is still in the form. Email ali@alihasan.co.uk or message me on WhatsApp instead.",
     privacy_note:
       "I use what you enter only to reply to you. It reaches my inbox through Resend, an email service. I delete it whenever you ask.",
     alt_contact_line: "Rather email or WhatsApp?",

@@ -53,6 +53,8 @@ const personSchema = {
   },
   knowsAbout: [
     "Custom CRM development",
+    "Removals CRM software",
+    "Property lead pipeline CRM",
     "Client portals",
     "Business process automation",
     "Laravel",
@@ -89,6 +91,8 @@ const businessSchema = {
   image: `${SITE_URL}/ali-portrait.jpg`,
   logo: `${SITE_URL}/apple-icon.png`,
   email: EMAIL,
+  telephone: "+92 310 2022630",
+  priceRange: "£150 to £12,000",
   founder: { "@id": `${SITE_URL}/#person` },
   foundingDate: "2026",
   address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },

@@ -28,7 +28,7 @@ Visitors compare him with Upwork freelancers and small agencies. Four services: 
 ## Brand Commitments
 - Owner request (Nov 2026): an attractive, trendy site with animation, built with shadcn/ui, Magic UI and React Bits components where they earn their place, and explicitly not AI slop.
 - Client names are never shown; case studies are anonymous ("Removals company, UK", "Property-buying business, UK"). The employer is left out. No Upwork link until there are reviews.
-- Every contact route points to alihasansheikh01@gmail.com for now.
+- Every contact route points to ali@alihasan.co.uk.
 
 ## Evidence on Hand
 - Case studies: the removals system, the property lead pipeline, BuilderConnect (university project, must be labelled as such). Facts in `data/copy.ts` and `data/projects.ts`.

@@ -8,7 +8,7 @@ export default function InnerHeader({
   crumbs: { label: string; href?: string }[];
   children: React.ReactNode;
 }) {
-  const links = [copy.nav[0], copy.nav[1], copy.nav[4]];
+  const links = copy.nav.filter((l) => ["#services", "#work", "/pricing", "#contact"].includes(l.href));
   return (
     <header className="on-stone bg-stone text-ink">
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-6 text-base font-medium sm:px-14 sm:py-8">
@@ -19,7 +19,7 @@ export default function InnerHeader({
           <ul className="flex flex-wrap justify-end gap-x-1 sm:gap-x-2">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={`/${l.href}`} className="inline-flex min-h-11 items-center px-2 sm:px-3">
+                <a href={l.href.startsWith("/") ? l.href : `/${l.href}`} className="inline-flex min-h-11 items-center px-2 sm:px-3">
                   {l.label}
                 </a>
               </li>

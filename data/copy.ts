@@ -10,7 +10,12 @@ export type SiteCopy = {
   meta: { title: string; description: string; og_headline: string; og_sub: string };
   intro: { greetings: string[] };
   header: { mark: string; menu_label: string; close_label: string; nav_heading: string };
-  nav: { label: string; href: string }[];
+  nav: {
+    label: string;
+    href: string;
+    /** A dropdown under this item: a few pages, then a link to all of them. */
+    children?: { label: string; href: string; note?: string }[];
+  }[];
   hero: {
     location_line_1: string;
     location_line_2: string;
@@ -135,7 +140,17 @@ export const copy: SiteCopy = {
     nav_heading: "Navigation",
   },
   nav: [
-    { label: "What I do", href: "#services" },
+    {
+      label: "Services",
+      href: "#services",
+      children: [
+        { label: "Custom CRMs and client portals", href: "/services/custom-crm-development", note: "Leads to invoices in one place" },
+        { label: "Removals company CRM", href: "/services/removals-crm-software", note: "Quotes, jobs and storage in one place" },
+        { label: "Property lead CRM", href: "/services/property-lead-crm", note: "For UK cash buyers and sourcing firms" },
+        { label: "Business websites", href: "/services/business-websites", note: "Fast sites that bring in enquiries" },
+        { label: "All services", href: "#services" },
+      ],
+    },
     { label: "Work", href: "#work" },
     { label: "How it works", href: "#process" },
     { label: "About", href: "#about" },

@@ -7,6 +7,7 @@ import { ArrowDownRight } from "lucide-react";
 import ScrollVelocity from "@/components/ui/scroll-velocity";
 import { HeroOrnamentsBack, HeroOrnamentsFront, usePointer } from "@/components/HeroOrnaments";
 import Magnet from "@/components/ui/magnet";
+import NavDropdown from "@/components/NavDropdown";
 import type { SiteCopy } from "@/data/copy";
 
 // Grey hero: cut-out photo in the middle, the promise on the right, floating ornaments
@@ -34,7 +35,7 @@ export default function Hero({
       className="on-stone relative isolate flex min-h-svh flex-col overflow-hidden bg-stone text-ink md:h-svh md:min-h-[760px]"
     >
       {/* top bar */}
-      <div className="relative z-20 flex items-center justify-between px-5 py-5 text-base font-medium short:py-3 sm:px-12 sm:py-8">
+      <div className="relative z-30 flex items-center justify-between px-5 py-5 text-base font-medium short:py-3 sm:px-12 sm:py-8">
         <a href="#top" className="inline-flex min-h-11 items-center">
           {header.mark}
         </a>
@@ -42,6 +43,9 @@ export default function Hero({
           <ul className="flex gap-2">
             {nav.map((item) => (
               <li key={item.href}>
+                {item.children ? (
+                  <NavDropdown label={item.label} items={item.children} />
+                ) : (
                 <a
                   href={item.href}
                   className="group relative inline-flex min-h-11 items-center px-3"
@@ -52,6 +56,7 @@ export default function Hero({
                     className="absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 scale-0 rounded-full bg-ink transition-transform duration-300 group-hover:scale-100"
                   />
                 </a>
+                )}
               </li>
             ))}
           </ul>

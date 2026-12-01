@@ -203,6 +203,10 @@ export const servicePages: ServicePage[] = [
     work_note: "This website is a work sample too: hand-built in Next.js and TypeScript.",
     faq: [
       {
+        q: "How much does a website cost?",
+        a: "A starter website of up to five pages is £650. A fuller business website, designed around you, starts at £1,400 and most land between £1,400 and £2,500. The full list is on the prices page.",
+      },
+      {
         q: "Can you rebuild my existing site?",
         a: "Yes. I can keep your domain and content and rebuild around them, or start fresh.",
       },

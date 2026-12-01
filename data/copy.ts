@@ -353,7 +353,7 @@ export const copy: SiteCopy = {
     items: [
       {
         q: "How much will it cost?",
-        a: "Every job gets a fixed price before I start. A half-day fix starts at £150, a systems review at £450, a custom system at £4,000 and care plans at £250 a month. The full list is on the prices page.",
+        a: "Every job gets a fixed price before I start. A starter website is £650 and business websites start at £1,400. A half-day fix starts at £150, a systems review at £450 and a custom system at £4,000. The full list is on the prices page.",
       },
       {
         q: "Where are you, and when are you around?",

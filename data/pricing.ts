@@ -18,9 +18,9 @@ export type PriceItem = {
 };
 
 export const pricing = {
-  seo_title: "Prices: custom CRMs, fixes and care plans in GBP",
+  seo_title: "Prices: websites, custom CRMs and fixes in GBP",
   seo_description:
-    "Published starting prices in GBP: a half-day fix from £150, a systems review from £450, custom CRM builds from £4,000 and care plans from £250 a month.",
+    "Published prices in GBP: a starter website for £650, business websites from £1,400, a half-day fix from £150, a systems review from £450 and custom CRM builds from £4,000.",
   h1: "Prices",
   intro:
     "Most developers make you ask. These are my starting prices in pounds. Every job still gets a written, fixed quote before I start, and nothing is billed by the hour.",
@@ -42,6 +42,38 @@ export const pricing = {
       includes: ["A fixed price in my first reply", "No fix, no fee", "A short note on what was wrong"],
       need: "care",
       link: { label: "Fixes and ongoing care", href: "/services/laravel-php-support" },
+    },
+    {
+      id: "starter-site",
+      name: "Starter website",
+      price: "£650",
+      from: 650,
+      summary:
+        "Up to five pages for a small business that needs to look credible and be easy to contact. Built on a proven layout, set in your colours and words.",
+      includes: [
+        "Works on phones, loads fast",
+        "Contact or quote form that emails you",
+        "Google Search Console and basic SEO set up",
+        "Live in about two weeks once I have your text and photos",
+      ],
+      need: "websites",
+      link: { label: "Business websites", href: "/services/business-websites" },
+    },
+    {
+      id: "business-site",
+      name: "Business website",
+      price: "From £1,400",
+      from: 1400,
+      summary:
+        "Up to ten pages, designed around your business, for firms that win work from their site. Most land between £1,400 and £2,500.",
+      includes: [
+        "Custom design, not a template",
+        "Help writing pages that answer what customers ask",
+        "Quote or booking form, with enquiries tracked",
+        "Service and area pages set up for local search",
+      ],
+      need: "websites",
+      link: { label: "Business websites", href: "/services/business-websites" },
     },
     {
       id: "review",
@@ -104,7 +136,12 @@ export const pricing = {
     },
   ] satisfies PriceItem[],
   websites_note:
-    "Business websites are quoted per project after a short call, because they range from a few pages to a full rebuild.",
+    "Hosting is on accounts in your name, usually £0 to £20 a month. Bigger rebuilds, shops and sites tied into a CRM are quoted after a short call.",
+  founding: {
+    heading: "Founding client offer",
+    text: "30% off any website or build for my first three UK clients. In return you let me write up the project as a case study on this site, with your honest words about how it went, good or bad. Each case study will say that the client received this discount.",
+    small: "Not tied to any review on Google or elsewhere. Ends when three places are taken.",
+  },
   terms_heading: "How paying works",
   terms: [
     { lead: "Fixed price first.", text: "You get a written scope and price before any work starts." },

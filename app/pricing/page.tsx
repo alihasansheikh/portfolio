@@ -39,6 +39,10 @@ const faq = [
     a: "I tell you before doing anything outside the agreed scope. You decide whether to add it, at a price agreed first.",
   },
   {
+    q: "I only need a simple website. Is £4,000 the minimum?",
+    a: "No. £4,000 is for custom CRMs and job systems. A starter website of up to five pages is £650, and a fuller business website starts at £1,400.",
+  },
+  {
     q: "Is the systems review worth it if we already know what we want?",
     a: "If you have a clear written spec, you can skip it and ask for a quote. The review is for when the problem is clear but the answer is not.",
   },
@@ -132,6 +136,15 @@ export default function PricingPage() {
             ))}
           </ul>
           <p className="mt-8 max-w-[62ch] text-[17px] leading-relaxed text-soft">{pricing.websites_note}</p>
+
+          <section
+            aria-labelledby="founding"
+            className="mt-12 max-w-3xl rounded-[1.5rem] border border-blue p-7 sm:p-9"
+          >
+            <h2 id="founding" className="text-2xl tracking-[-0.02em] sm:text-[1.75rem]">{pricing.founding.heading}</h2>
+            <p className="mt-3 text-[17px] leading-relaxed">{pricing.founding.text}</p>
+            <p className="mt-3 text-base leading-relaxed text-soft">{pricing.founding.small}</p>
+          </section>
 
           <section aria-labelledby="terms" className="mt-20 sm:mt-28">
             <h2 id="terms" className="text-3xl tracking-[-0.02em] sm:text-4xl">{pricing.terms_heading}</h2>

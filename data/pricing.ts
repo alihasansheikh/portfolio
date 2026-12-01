@@ -14,6 +14,7 @@ export type PriceItem = {
   summary: string;
   includes: string[];
   need: NeedValue;
+  group: "websites" | "systems" | "care";
   link?: { label: string; href: string };
 };
 
@@ -24,27 +25,27 @@ export const pricing = {
   h1: "Prices",
   intro:
     "Most developers make you ask. These are my starting prices in pounds. Every job still gets a written, fixed quote before I start, and nothing is billed by the hour.",
+  groups: [
+    {
+      id: "websites",
+      heading: ["Websites", "and fixes"],
+      intro: "A new site for a small business, or one problem on the site you have, fixed for a set price.",
+    },
+    {
+      id: "systems",
+      heading: ["Systems and", "automation"],
+      intro: "Custom software for the work you now do in spreadsheets, inboxes and memory. It starts with a review, so the price is clear before anything is built.",
+    },
+    {
+      id: "care",
+      heading: ["Care and", "a free call"],
+      intro: "Someone who knows your app and keeps it running, and a short call when you are not sure what you need.",
+    },
+  ] as const,
   items: [
     {
-      id: "call",
-      name: "Fit call",
-      price: "Free",
-      summary: "Twenty minutes to work out whether you need a custom system, an off-the-shelf tool or a quick fix.",
-      includes: ["An honest answer, even when it is not me", "A rough price range before we go further"],
-      need: "other",
-    },
-    {
-      id: "fix",
-      name: "Fix slot",
-      price: "From £150",
-      from: 150,
-      summary: "Half a day on one problem: a broken form, a site error, email that lands in spam, or a small change.",
-      includes: ["A fixed price in my first reply", "No fix, no fee", "A short note on what was wrong"],
-      need: "care",
-      link: { label: "Fixes and ongoing care", href: "/services/laravel-php-support" },
-    },
-    {
       id: "starter-site",
+      group: "websites",
       name: "Starter website",
       price: "£650",
       from: 650,
@@ -61,6 +62,7 @@ export const pricing = {
     },
     {
       id: "business-site",
+      group: "websites",
       name: "Business website",
       price: "From £1,400",
       from: 1400,
@@ -76,7 +78,19 @@ export const pricing = {
       link: { label: "Business websites", href: "/services/business-websites" },
     },
     {
+      id: "fix",
+      group: "websites",
+      name: "Fix slot",
+      price: "From £150",
+      from: 150,
+      summary: "Half a day on one problem: a broken form, a site error, email that lands in spam, or a small change.",
+      includes: ["A fixed price in my first reply", "No fix, no fee", "A short note on what was wrong"],
+      need: "care",
+      link: { label: "Fixes and ongoing care", href: "/services/laravel-php-support" },
+    },
+    {
       id: "review",
+      group: "systems",
       name: "Systems review and roadmap",
       price: "From £450",
       from: 450,
@@ -91,6 +105,7 @@ export const pricing = {
     },
     {
       id: "build",
+      group: "systems",
       name: "Custom CRM or job system",
       price: "From £4,000",
       from: 4000,
@@ -107,6 +122,7 @@ export const pricing = {
     },
     {
       id: "automation",
+      group: "systems",
       name: "Automation sprint",
       price: "From £900",
       from: 900,
@@ -117,6 +133,7 @@ export const pricing = {
     },
     {
       id: "ai",
+      group: "systems",
       name: "AI assistant",
       price: "From £1,200",
       from: 1200,
@@ -126,6 +143,7 @@ export const pricing = {
     },
     {
       id: "care",
+      group: "care",
       name: "Care plan",
       price: "From £250 a month",
       from: 250,
@@ -134,15 +152,26 @@ export const pricing = {
       includes: ["Someone who knows your app, on UK hours", "A monthly report on what was done"],
       need: "care",
     },
+    {
+      id: "call",
+      group: "care",
+      name: "Fit call",
+      price: "Free",
+      summary: "Twenty minutes to work out whether you need a custom system, an off-the-shelf tool or a quick fix.",
+      includes: ["An honest answer, even when it is not me", "A rough price range before we go further"],
+      need: "other",
+    },
   ] satisfies PriceItem[],
   websites_note:
     "Hosting is on accounts in your name, usually £0 to £20 a month. Bigger rebuilds, shops and sites tied into a CRM are quoted after a short call.",
   founding: {
-    heading: "Founding client offer",
+    heading: ["Founding", "clients"] as [string, string],
+    cta: "Ask for a founding place",
     text: "30% off any website or build for my first three UK clients. In return you let me write up the project as a case study on this site, with your honest words about how it went, good or bad. Each case study will say that the client received this discount.",
     small: "Not tied to any review on Google or elsewhere. Ends when three places are taken.",
   },
-  terms_heading: "How paying works",
+  terms_heading: ["How paying", "works"] as [string, string],
+  terms_intro: "No hourly billing and no surprises. The price you agree is the price you pay.",
   terms: [
     { lead: "Fixed price first.", text: "You get a written scope and price before any work starts." },
     { lead: "Paid in stages.", text: "Bigger builds are split into stages, and you pay the last one when you approve it live." },

@@ -6,6 +6,7 @@ import { SITE_URL } from "@/data/links";
 import MotionRoot from "@/components/MotionRoot";
 import InnerHeader from "@/components/InnerHeader";
 import Faq from "@/components/Faq";
+import TwoTone from "@/components/TwoTone";
 import SiteFooter from "@/components/SiteFooter";
 
 const path = "/pricing";
@@ -93,7 +94,7 @@ export default function PricingPage() {
   return (
     <MotionRoot>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <InnerHeader crumbs={[{ label: "Home", href: "/" }, { label: "Prices" }]}>
+      <InnerHeader crumbs={[{ label: "Home", href: "/" }, { label: "Prices" }]} current="/pricing">
         <h1 className="mt-8 max-w-4xl text-[2.3rem] font-[450] leading-[1.08] tracking-[-0.025em] sm:text-[3.6rem]">
           {pricing.h1}
         </h1>
@@ -101,65 +102,103 @@ export default function PricingPage() {
       </InnerHeader>
 
       <main id="main">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-14 sm:py-28">
-          <ul className="border-t border-hair">
-            {pricing.items.map((p) => (
-              <li key={p.id} className="grid gap-4 border-b border-hair py-9 md:grid-cols-[1.1fr_1.6fr_auto] md:gap-10">
-                <div>
-                  <h2 className="text-2xl tracking-[-0.02em] sm:text-[1.75rem]">{p.name}</h2>
-                  <p className="mt-2 text-xl font-semibold text-blue">{p.price}</p>
-                </div>
-                <div className="text-[17px] leading-relaxed">
-                  <p>{p.summary}</p>
-                  <ul className="mt-3 space-y-1 text-soft">
-                    {p.includes.map((t) => (
-                      <li key={t} className="flex gap-2">
-                        <span aria-hidden>·</span>
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  {p.link && (
-                    <a href={p.link.href} className="mt-3 inline-block font-medium underline underline-offset-4 hover:text-blue">
-                      {p.link.label}
+        {pricing.groups.map((g, gi) => (
+          <section key={g.id} aria-labelledby={`${g.id}-title`}>
+            <div className={`mx-auto max-w-[1240px] px-5 sm:px-14 ${gi === 0 ? "pt-24 sm:pt-32" : "pt-10"} pb-20 sm:pb-28`}>
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+                <TwoTone id={`${g.id}-title`} lines={[...g.heading]} className="md:shrink-0" />
+                <p className="max-w-[40ch] min-w-0 text-[17px] leading-relaxed text-soft">{g.intro}</p>
+              </div>
+
+              <ul className="big-list mt-12 border-t border-hair sm:mt-16">
+                {pricing.items
+                  .filter((p) => p.group === g.id)
+                  .map((p) => (
+                    <li
+                      key={p.id}
+                      className="big-row grid gap-4 border-b border-hair py-8 transition-opacity duration-300 sm:py-10 md:grid-cols-[1.1fr_1.25fr_auto] md:gap-10"
+                    >
+                      <h3 className="text-[1.85rem] leading-[1.05] tracking-[-0.03em] sm:text-[2.4rem]">{p.name}</h3>
+                      <div className="text-base leading-relaxed text-soft">
+                        <p className="max-w-[46ch]">{p.summary}</p>
+                        <ul className="mt-3 space-y-1">
+                          {p.includes.map((t) => (
+                            <li key={t} className="flex gap-2.5">
+                              <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-ink/40" />
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                        {p.link && (
+                          <a href={p.link.href} className="mt-3 inline-block font-medium text-ink underline underline-offset-4 hover:text-blue">
+                            {p.link.label}
+                          </a>
+                        )}
+                      </div>
+                      <div className="flex flex-row items-center justify-between gap-4 md:flex-col md:items-end md:justify-start md:text-right">
+                        <p className="text-[1.6rem] font-semibold leading-none tracking-[-0.02em] sm:text-[2rem]">{p.price}</p>
+                        <a
+                          href={`/?need=${p.need}#contact`}
+                          className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-blue md:text-soft md:hover:text-ink"
+                        >
+                          Ask about this
+                          <ArrowRight
+                            aria-hidden
+                            className="size-5 transition-transform duration-300 md:-translate-x-1 md:group-hover:translate-x-1"
+                            strokeWidth={2.4}
+                          />
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+              {g.id === "websites" && (
+                <p className="mt-8 max-w-[62ch] text-base leading-relaxed text-soft">{pricing.websites_note}</p>
+              )}
+
+              {g.id === "websites" && (
+                <div className="mt-16 grid gap-6 rounded-[2rem] bg-ink p-8 text-white sm:mt-20 sm:p-12 md:grid-cols-[auto_1fr] md:items-center md:gap-14">
+                  <h3 className="two-tone text-[2.4rem] sm:text-5xl">
+                    <span className="block">{pricing.founding.heading[0]}</span>
+                    <span className="block text-dark-soft">{pricing.founding.heading[1]}</span>
+                  </h3>
+                  <div className="on-dark">
+                    <p className="max-w-[60ch] text-[17px] leading-relaxed text-[#d6d7da]">{pricing.founding.text}</p>
+                    <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-dark-soft">{pricing.founding.small}</p>
+                    <a
+                      href="/?need=websites#contact"
+                      className="group mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-white underline-offset-4 hover:underline"
+                    >
+                      {pricing.founding.cta}
+                      <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={2.4} />
                     </a>
-                  )}
+                  </div>
                 </div>
-                <a
-                  href={`/?need=${p.need}#contact`}
-                  className="inline-flex min-h-11 items-center gap-2 self-start justify-self-start rounded-full border border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-white"
-                >
-                  Ask about this
-                  <ArrowRight aria-hidden className="size-4" strokeWidth={2.4} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 max-w-[62ch] text-[17px] leading-relaxed text-soft">{pricing.websites_note}</p>
-
-          <section
-            aria-labelledby="founding"
-            className="mt-12 max-w-3xl rounded-[1.5rem] border border-blue p-7 sm:p-9"
-          >
-            <h2 id="founding" className="text-2xl tracking-[-0.02em] sm:text-[1.75rem]">{pricing.founding.heading}</h2>
-            <p className="mt-3 text-[17px] leading-relaxed">{pricing.founding.text}</p>
-            <p className="mt-3 text-base leading-relaxed text-soft">{pricing.founding.small}</p>
+              )}
+            </div>
           </section>
+        ))}
 
-          <section aria-labelledby="terms" className="mt-20 sm:mt-28">
-            <h2 id="terms" className="text-3xl tracking-[-0.02em] sm:text-4xl">{pricing.terms_heading}</h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-labelledby="terms-title" className="bg-[#f4f4f5]">
+          <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-14 sm:py-32">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+              <TwoTone id="terms-title" lines={pricing.terms_heading} className="md:shrink-0" />
+              <p className="max-w-[40ch] min-w-0 text-[17px] leading-relaxed text-soft">{pricing.terms_intro}</p>
+            </div>
+            <ul className="mt-12 grid gap-x-10 gap-y-9 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
               {pricing.terms.map((t) => (
-                <li key={t.lead} className="border-t border-ink pt-5 text-base leading-relaxed text-soft">
+                <li key={t.lead} className="border-t border-[#d5d6d9] pt-5 text-base leading-relaxed text-soft">
                   <strong className="block text-lg font-semibold text-ink">{t.lead}</strong>
                   <span className="mt-1.5 block">{t.text}</span>
                 </li>
               ))}
             </ul>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <Faq copy={{ heading: ["Questions", "about prices"], items: faq }} />
+        <div className="pt-24 sm:pt-32">
+          <Faq copy={{ heading: ["Questions", "about prices"], items: faq }} />
+        </div>
 
         <div className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-14 sm:pb-32">
           <section

@@ -30,6 +30,8 @@ export const metadata: Metadata = {
     title: copy.meta.title,
     description: copy.meta.description,
   },
+  // Bing Webmaster Tools ownership check. Keep it: removing it unverifies the site.
+  verification: { other: { "msvalidate.01": "87D0E6E893F082DA64EE941774CA0D61" } },
 };
 
 const personSchema = {

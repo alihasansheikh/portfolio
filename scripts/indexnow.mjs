@@ -1,7 +1,7 @@
 // Tells Bing (which ChatGPT search relies on), Yandex and others about every URL in the
 // live sitemap. Run after a deploy that adds or changes pages: node scripts/indexnow.mjs
 const KEY = "72ff5466e556cf914307cc46c9f0459e";
-const SITE = process.env.SITE_URL ?? "https://alihasansheikh.com";
+const SITE = process.env.SITE_URL ?? "https://alihasan.co.uk";
 
 const xml = await (await fetch(`${SITE}/sitemap.xml`)).text();
 const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

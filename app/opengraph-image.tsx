@@ -56,7 +56,7 @@ export default async function OpenGraphImage() {
               borderRadius: 999,
             }}
           >
-            alihasansheikh.com
+            alihasan.co.uk
           </span>
         </div>
       </div>

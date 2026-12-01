@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: c.seo_title,
       description: c.seo_description,
       url: `${SITE_URL}${path}`,
-      siteName: "alihasansheikh.com",
+      siteName: "alihasan.co.uk",
       type: "article",
       locale: "en_GB",
     },

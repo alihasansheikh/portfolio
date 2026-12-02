@@ -1,4 +1,3 @@
-import Shapes from "@/components/Shapes";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
@@ -11,9 +10,9 @@ export default function ContactSection({ copy }: { copy: SiteCopy["contact"] }) 
       id="contact"
       aria-labelledby="contact-title"
       tabIndex={-1}
-      className="on-dark relative isolate -mt-16 scroll-mt-0 bg-ink pt-32 sm:-mt-[120px] text-white outline-none sm:pt-[220px]"
+      data-shape-anchor="contact"
+      className="on-dark relative -mt-16 scroll-mt-0 bg-ink pt-32 sm:-mt-[120px] text-white outline-none sm:pt-[220px]"
     >
-      <Shapes set="contact" />
       <div className="mx-auto max-w-[1240px] px-5 sm:px-14">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <span className="block size-20 shrink-0 overflow-hidden rounded-full bg-stone sm:size-28">

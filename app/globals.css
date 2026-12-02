@@ -405,37 +405,3 @@ html[data-intro-seen] .orn {
     animation: none;
   }
 }
-
-/* ————— section shapes —————
-   Simple shapes behind the sections below the hero (components/Shapes.tsx). They bob like
-   the hero's ornaments; where scroll-driven animations are supported they also fade in
-   and drift at their own depth as the page scrolls, with no script. */
-.shp-bob {
-  transform: rotate(var(--r0, 0deg));
-  animation: orn-bob var(--t, 8s) ease-in-out infinite alternate;
-}
-@supports (animation-timeline: view()) {
-  .shp {
-    animation: shp-drift linear both;
-    animation-timeline: view();
-  }
-}
-@keyframes shp-drift {
-  0% {
-    opacity: 0;
-    translate: 0 calc(var(--depth, 1) * 80px);
-  }
-  22% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    translate: 0 calc(var(--depth, 1) * -80px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shp,
-  .shp-bob {
-    animation: none;
-  }
-}

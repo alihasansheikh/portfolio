@@ -1,4 +1,3 @@
-import Shapes from "@/components/Shapes";
 import TwoTone from "@/components/TwoTone";
 import { ArrowRight } from "lucide-react";
 import type { SiteCopy } from "@/data/copy";
@@ -11,8 +10,7 @@ export default function WorkingWithMe({
   agencies: SiteCopy["agencies"];
 }) {
   return (
-    <section aria-labelledby="wwm-title" className="relative isolate bg-[#f4f4f5]">
-      <Shapes set="wwm" />
+    <section aria-labelledby="wwm-title" data-shape-anchor="wwm" className="bg-[#f4f4f5]">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-14 sm:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
           <TwoTone id="wwm-title" lines={copy.heading} className="md:shrink-0" />

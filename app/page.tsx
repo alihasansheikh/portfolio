@@ -1,7 +1,7 @@
 import { copy } from "@/data/copy";
 import Preloader from "@/components/Preloader";
 import SiteMenu from "@/components/SiteMenu";
-import Shapes from "@/components/Shapes";
+import FloatingShapes from "@/components/FloatingShapes";
 import Hero from "@/components/Hero";
 import Statement from "@/components/Statement";
 import Services from "@/components/Services";
@@ -75,33 +75,26 @@ export default function Home() {
       <div id="top" />
       <Hero hero={copy.hero} header={copy.header} nav={copy.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <div className="relative isolate">
-          <Shapes set="statement" />
+        <div data-shape-anchor="statement">
           <Statement copy={copy.statement} />
         </div>
-        <div className="relative isolate">
-          <Shapes set="services" />
+        <div data-shape-anchor="services">
           <Services copy={copy.services} />
         </div>
-        <div className="relative isolate">
-          <Shapes set="work" />
+        <div data-shape-anchor="work">
           <Work copy={copy.work} />
         </div>
-        <div className="relative isolate">
-          <Shapes set="process" />
+        <div data-shape-anchor="process">
           <HowItWorks copy={copy.how_it_works} />
         </div>
         <WorkingWithMe copy={copy.working_with_me} agencies={copy.agencies} />
-        <div className="relative isolate">
-          <Shapes set="about" />
+        <div data-shape-anchor="about">
           <About copy={copy.about} />
         </div>
-        <div className="relative isolate">
-          <Shapes set="engineers" />
+        <div data-shape-anchor="engineers">
           <Engineers copy={copy.engineers} />
         </div>
-        <div className="relative isolate">
-          <Shapes set="faq" />
+        <div data-shape-anchor="faq">
           <Faq copy={copy.faq} />
         </div>
         {/* white edge curving down into the dark contact section */}
@@ -109,6 +102,7 @@ export default function Home() {
         <ContactSection copy={copy.contact} />
       </main>
       <SiteFooter copy={copy.footer} />
+      <FloatingShapes />
     </MotionRoot>
   );
 }

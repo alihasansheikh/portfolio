@@ -9,6 +9,7 @@ import InnerHeader from "@/components/InnerHeader";
 import HowItWorks from "@/components/HowItWorks";
 import Faq from "@/components/Faq";
 import SiteFooter from "@/components/SiteFooter";
+import FloatingShapes from "@/components/FloatingShapes";
 
 type Params = { slug: string };
 
@@ -109,7 +110,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </InnerHeader>
 
-      <main id="main">
+      <main id="main" data-shape-anchor="page">
         <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-14 sm:py-28">
           <section aria-labelledby="signs" className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
             <h2 id="signs" className="text-3xl tracking-[-0.02em] sm:text-4xl">{s.signs_heading}</h2>
@@ -204,6 +205,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </main>
       <SiteFooter copy={copy.footer} />
+      <FloatingShapes layout="page" />
     </MotionRoot>
   );
 }

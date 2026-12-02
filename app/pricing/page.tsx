@@ -8,6 +8,7 @@ import InnerHeader from "@/components/InnerHeader";
 import Faq from "@/components/Faq";
 import TwoTone from "@/components/TwoTone";
 import SiteFooter from "@/components/SiteFooter";
+import FloatingShapes from "@/components/FloatingShapes";
 
 const path = "/pricing";
 
@@ -101,7 +102,7 @@ export default function PricingPage() {
         <p className="mt-6 max-w-2xl text-lg leading-relaxed">{pricing.intro}</p>
       </InnerHeader>
 
-      <main id="main">
+      <main id="main" data-shape-anchor="page">
         {pricing.groups.map((g, gi) => (
           <section key={g.id} aria-labelledby={`${g.id}-title`}>
             <div className={`mx-auto max-w-[1240px] px-5 sm:px-14 ${gi === 0 ? "pt-24 sm:pt-32" : "pt-10"} pb-20 sm:pb-28`}>
@@ -220,6 +221,7 @@ export default function PricingPage() {
         </div>
       </main>
       <SiteFooter copy={copy.footer} />
+      <FloatingShapes layout="page" />
     </MotionRoot>
   );
 }

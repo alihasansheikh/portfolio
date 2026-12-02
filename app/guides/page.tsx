@@ -5,6 +5,7 @@ import { SITE_URL } from "@/data/links";
 import MotionRoot from "@/components/MotionRoot";
 import InnerHeader from "@/components/InnerHeader";
 import SiteFooter from "@/components/SiteFooter";
+import FloatingShapes from "@/components/FloatingShapes";
 
 const title = "Guides for UK small businesses: CRMs, systems and websites";
 const description =
@@ -37,7 +38,7 @@ export default function GuidesIndex() {
           Straight answers to the questions small business owners ask me most, written in plain English.
         </p>
       </InnerHeader>
-      <main id="main" className="mx-auto max-w-[1240px] px-5 py-20 sm:px-14 sm:py-28">
+      <main id="main" data-shape-anchor="page" className="mx-auto max-w-[1240px] px-5 py-20 sm:px-14 sm:py-28">
         <ul className="border-t border-hair">
           {guides.map((g) => (
             <li key={g.slug} className="border-b border-hair">
@@ -52,6 +53,7 @@ export default function GuidesIndex() {
         </ul>
       </main>
       <SiteFooter copy={copy.footer} />
+      <FloatingShapes layout="page" />
     </MotionRoot>
   );
 }

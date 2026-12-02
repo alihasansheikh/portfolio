@@ -10,7 +10,9 @@ import { useEffect, useRef } from "react";
 // the top bar, its Services dropdown and the menu.
 //
 // Each shape is pinned to a section marked with data-shape-anchor="name", at a fraction
-// of that section's height, so they stay with their sections at any screen size.
+// of that section's height, so they stay with their sections at any screen size. Inner
+// pages mark their main content with data-shape-anchor="page" and get a repeating run of
+// shapes every so many pixels, as many as the page is long.
 // It is a small hand-written renderer (no 3D library). It draws only shapes on screen,
 // stops when the tab is hidden, and for reduced motion the shapes hold still and simply
 // scroll with the page. Phones get a few soft ones at the very edges.
@@ -27,7 +29,9 @@ type Spec = {
   /** Across the side margin: 0 is the screen edge, 1 is where the content starts. */
   gx: number;
   /** Down the anchor section, from 0 (top) to 1 (bottom). */
-  ay: number;
+  ay?: number;
+  /** Or a fixed distance down the anchor in pixels; hidden if the anchor is shorter. */
+  py?: number;
   /** Radius in CSS pixels on a wide screen. */
   size: number;
   layer: Layer;
@@ -74,6 +78,30 @@ const SPECS: Spec[] = [
   { anchor: "contact", mesh: "cube", side: "R", gx: 0.55, ay: 0.3, size: 12, layer: 0 },
   { anchor: "contact", mesh: "torus", side: "R", gx: 0.1, ay: 0.16, size: 92, layer: 2 },
 ];
+
+// Inner pages: one run of shapes, repeated down the page with the shapes swapped about.
+const PAGE_RUN = 1500;
+const PAGE_SLOTS: Omit<Spec, "anchor">[] = [
+  { mesh: "ico", side: "L", gx: 0.55, py: 140, size: 40, layer: 1, phone: true },
+  { mesh: "torus", side: "R", gx: 0.5, py: 470, size: 30, layer: 1 },
+  { mesh: "cube", side: "L", gx: 0.7, py: 720, size: 10, layer: 0 },
+  { mesh: "cube", side: "R", gx: 0.2, py: 900, size: 72, layer: 2 },
+  { mesh: "octa", side: "L", gx: 0.5, py: 1120, size: 36, layer: 1 },
+  { mesh: "tetra", side: "R", gx: 0.55, py: 1330, size: 34, layer: 1 },
+];
+const SWAP: MeshName[] = ["ico", "octa", "torus", "tetra", "cube"];
+const PAGE_SPECS: Spec[] = Array.from({ length: 7 }, (_, run) =>
+  PAGE_SLOTS.map((slot) => ({
+    ...slot,
+    anchor: "page",
+    // keep the tiny far cubes as cubes; turn the others to a different solid each run
+    mesh: slot.size <= 12 ? slot.mesh : SWAP[(SWAP.indexOf(slot.mesh) + run * 2) % SWAP.length],
+    // the near ones and the phone one change side every other run, so the page doesn't
+    // feel tiled; phones get one shape a run, as inner pages run long on a phone
+    side: (slot.layer === 2 || slot.phone) && run % 2 ? (slot.side === "L" ? "R" : "L") : slot.side,
+    py: slot.py! + run * PAGE_RUN,
+  })),
+).flat();
 
 // ——— meshes ———
 
@@ -172,13 +200,13 @@ const shadeColour = (d: number) => {
 
 type Live = Spec & {
   rx: number; ry: number; rz: number; sx: number; sy: number; sz: number; bob: number; phase: number;
-  el: HTMLCanvasElement; ctx: CanvasRenderingContext2D; half: number; shown: boolean; drawn: boolean;
+  el: HTMLCanvasElement; ctx: CanvasRenderingContext2D; half: number; shown: boolean; drawn: boolean; sized: boolean;
 };
 
 // Each layer's softness, applied to each shape's own small canvas.
 const LAYER_STYLE = ["opacity:.55;filter:blur(2.5px)", "", "opacity:.8;filter:blur(10px)"];
 
-export default function FloatingShapes() {
+export default function FloatingShapes({ layout = "home" }: { layout?: "home" | "page" }) {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -190,15 +218,17 @@ export default function FloatingShapes() {
     // Fixed per-shape randomness, so it looks the same on every visit.
     let seed = 7;
     const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const shapes: Live[] = SPECS.map((s) => {
+    const shapes: Live[] = (layout === "page" ? PAGE_SPECS : SPECS).map((s) => {
       const el = document.createElement("canvas");
+      el.width = el.height = 0;
+      el.style.cssText = "position:absolute;left:0;top:0;visibility:hidden";
       root.appendChild(el);
       return {
         ...s,
         rx: rand() * 6.28, ry: rand() * 6.28, rz: rand() * 6.28,
         sx: (rand() - 0.5) * 0.5, sy: 0.12 + rand() * 0.25, sz: (rand() - 0.5) * 0.3,
         bob: 0.5 + rand() * 0.5, phase: rand() * 6.28,
-        el, ctx: el.getContext("2d")!, half: 0, shown: false, drawn: false,
+        el, ctx: el.getContext("2d")!, half: 0, shown: false, drawn: false, sized: false,
       };
     });
 
@@ -219,23 +249,28 @@ export default function FloatingShapes() {
     let phone = false;
     const sizeOf = (s: Spec) => (phone ? Math.max(18, s.size * 0.62) : w < 1100 ? s.size * 0.8 : s.size);
     const layerOf = (s: Spec): Layer => (phone ? 0 : s.layer);
+    let dpr = 1;
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
       phone = w < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75);
       for (const s of shapes) {
         // big enough for the shape at any angle, with its perspective
         s.half = Math.ceil(sizeOf(s) * 1.62 + 4);
-        s.el.width = Math.round(s.half * 2 * dpr);
-        s.el.height = Math.round(s.half * 2 * dpr);
-        const px = `${s.half * 2}px`;
-        s.el.style.cssText = `position:absolute;left:0;top:0;width:${px};height:${px};will-change:transform;${LAYER_STYLE[layerOf(s)]}`;
-        s.el.style.visibility = s.shown ? "visible" : "hidden";
-        s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        s.ctx.lineJoin = "round";
+        s.sized = false;
       }
       measure();
+    };
+    // A shape's canvas is only given its pixels the first time it comes on screen.
+    const fit = (s: Live) => {
+      s.sized = true;
+      s.el.width = Math.round(s.half * 2 * dpr);
+      s.el.height = Math.round(s.half * 2 * dpr);
+      const px = `${s.half * 2}px`;
+      s.el.style.cssText = `position:absolute;left:0;top:0;width:${px};height:${px};will-change:transform;visibility:${s.shown ? "visible" : "hidden"};${LAYER_STYLE[layerOf(s)]}`;
+      s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      s.ctx.lineJoin = "round";
     };
     resize();
 
@@ -296,7 +331,7 @@ export default function FloatingShapes() {
 
       for (const s of shapes) {
         const spot = spots.get(s.anchor);
-        if (!spot || (phone && !s.phone)) {
+        if (!spot || (phone && !s.phone) || (s.py !== undefined && s.py > spot.height - 60)) {
           show(s, false);
           continue;
         }
@@ -305,13 +340,17 @@ export default function FloatingShapes() {
         let x: number;
         if (phone) x = s.side === "L" ? size * 0.2 : w - size * 0.2;
         else x = s.side === "L" ? gutter * s.gx : w - gutter * s.gx;
-        let y = spot.top - scroll + spot.height * s.ay;
+        let y = spot.top - scroll + (s.py ?? spot.height * (s.ay ?? 0));
         if (!still) {
           const depth = [0.7, 0.88, 1.3][layerOf(s)];
           y += (h / 2 - y) * (1 - depth);
           y += Math.sin(t * s.bob + s.phase) * 8;
         }
         const onScreen = y > -s.half - 20 && y < h + s.half + 20;
+        if (onScreen && !s.sized) {
+          fit(s);
+          s.drawn = false;
+        }
         show(s, onScreen);
         if (!onScreen) continue;
         s.el.style.transform = `translate3d(${(x - s.half).toFixed(1)}px,${(y - s.half).toFixed(1)}px,0)`;
@@ -370,7 +409,7 @@ export default function FloatingShapes() {
       reduce.removeEventListener("change", start);
       for (const s of shapes) s.el.remove();
     };
-  }, []);
+  }, [layout]);
 
   return <div ref={box} aria-hidden className="pointer-events-none fixed inset-0 z-[25] overflow-hidden" />;
 }

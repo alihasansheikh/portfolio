@@ -6,6 +6,7 @@ import { projects } from "@/data/projects";
 import { SITE_URL } from "@/data/links";
 import MotionRoot from "@/components/MotionRoot";
 import SiteFooter from "@/components/SiteFooter";
+import FloatingShapes from "@/components/FloatingShapes";
 import InnerHeader from "@/components/InnerHeader";
 
 type Params = { slug: string };
@@ -92,7 +93,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         </p>
       </InnerHeader>
 
-      <main id="main">
+      <main id="main" data-shape-anchor="page">
         <article className="mx-auto max-w-[1240px] px-5 py-20 sm:px-14 sm:py-28">
           <div className="grid gap-12 md:grid-cols-2 md:gap-16">
             <section aria-labelledby="problem">
@@ -204,6 +205,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         </article>
       </main>
       <SiteFooter copy={copy.footer} />
+      <FloatingShapes layout="page" />
     </MotionRoot>
   );
 }

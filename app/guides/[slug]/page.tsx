@@ -7,6 +7,7 @@ import { SITE_URL } from "@/data/links";
 import MotionRoot from "@/components/MotionRoot";
 import InnerHeader from "@/components/InnerHeader";
 import SiteFooter from "@/components/SiteFooter";
+import FloatingShapes from "@/components/FloatingShapes";
 
 type Params = { slug: string };
 
@@ -109,7 +110,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
         </p>
       </InnerHeader>
 
-      <main id="main">
+      <main id="main" data-shape-anchor="page">
         <article className="mx-auto max-w-[760px] px-5 py-16 sm:px-8 sm:py-24">
           {g.sections.map((s) => (
             <section key={s.h2} className="mt-12 first:mt-0">
@@ -157,6 +158,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
         </div>
       </main>
       <SiteFooter copy={copy.footer} />
+      <FloatingShapes layout="page" />
     </MotionRoot>
   );
 }

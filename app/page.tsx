@@ -1,6 +1,7 @@
 import { copy } from "@/data/copy";
 import Preloader from "@/components/Preloader";
 import SiteMenu from "@/components/SiteMenu";
+import Shapes from "@/components/Shapes";
 import Hero from "@/components/Hero";
 import Statement from "@/components/Statement";
 import Services from "@/components/Services";
@@ -74,14 +75,35 @@ export default function Home() {
       <div id="top" />
       <Hero hero={copy.hero} header={copy.header} nav={copy.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Statement copy={copy.statement} />
-        <Services copy={copy.services} />
-        <Work copy={copy.work} />
-        <HowItWorks copy={copy.how_it_works} />
+        <div className="relative isolate">
+          <Shapes set="statement" />
+          <Statement copy={copy.statement} />
+        </div>
+        <div className="relative isolate">
+          <Shapes set="services" />
+          <Services copy={copy.services} />
+        </div>
+        <div className="relative isolate">
+          <Shapes set="work" />
+          <Work copy={copy.work} />
+        </div>
+        <div className="relative isolate">
+          <Shapes set="process" />
+          <HowItWorks copy={copy.how_it_works} />
+        </div>
         <WorkingWithMe copy={copy.working_with_me} agencies={copy.agencies} />
-        <About copy={copy.about} />
-        <Engineers copy={copy.engineers} />
-        <Faq copy={copy.faq} />
+        <div className="relative isolate">
+          <Shapes set="about" />
+          <About copy={copy.about} />
+        </div>
+        <div className="relative isolate">
+          <Shapes set="engineers" />
+          <Engineers copy={copy.engineers} />
+        </div>
+        <div className="relative isolate">
+          <Shapes set="faq" />
+          <Faq copy={copy.faq} />
+        </div>
         {/* white edge curving down into the dark contact section */}
         <div aria-hidden className="relative z-[1] h-16 rounded-b-[50%_100%] bg-paper sm:h-[120px]" />
         <ContactSection copy={copy.contact} />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { copy } from "@/data/copy";
-import { allServicePages, industryPages, servicePages } from "@/data/services";
+import { allServicePages, servicePages } from "@/data/services";
 import { SITE_URL } from "@/data/links";
 import MotionRoot from "@/components/MotionRoot";
 import InnerHeader from "@/components/InnerHeader";
@@ -48,10 +48,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     .map((w) => copy.work.cases.find((c) => c.slug === w))
     .filter((c): c is (typeof copy.work.cases)[number] => !!c);
   const others = servicePages.filter((x) => x.slug !== s.slug);
-  const isIndustry = industryPages.some((x) => x.slug === s.slug);
-  const section = isIndustry
-    ? { name: "Who I work with", href: "/#work" }
-    : { name: "Services", href: "/#services" };
+  // Every service page, industry ones included, sits under Services, to match the menu.
+  const section = { name: "Services", href: "/#services" };
   const cta = copy.work.page.cta_button;
 
   const jsonLd = [

@@ -357,3 +357,51 @@ html.has-custom-cursor :is(input[type="text"], input[type="email"], textarea) {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
   mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
 }
+
+/* ————— hero ornaments —————
+   They rise in once the intro greeting has gone (or at once when it is skipped), then bob
+   out of step with each other. The parallax drift is on their layer, set from Hero. */
+.orn {
+  animation: orn-in 1.6s var(--ease-out-expo) calc(var(--d, 0s) + 2.5s) both;
+}
+html[data-intro-seen] .orn {
+  animation-delay: calc(var(--d, 0s) + 0.3s);
+}
+.orn-layer,
+.orn-bob {
+  will-change: transform;
+}
+.orn-bob {
+  transform: rotate(var(--r0, 0deg));
+  animation: orn-bob var(--t, 8s) ease-in-out infinite alternate;
+}
+@keyframes orn-in {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+    scale: 0.9;
+  }
+}
+@keyframes orn-bob {
+  from {
+    transform: translateY(-7px) rotate(var(--r0, 0deg));
+  }
+  to {
+    transform: translateY(7px) rotate(var(--r1, 0deg));
+  }
+}
+.orn-glass {
+  border-radius: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.27), rgb(255 255 255 / 0.04));
+  box-shadow:
+    0 24px 48px -20px rgb(28 29 32 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.4);
+  filter: blur(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orn,
+  .orn-bob {
+    animation: none;
+  }
+}

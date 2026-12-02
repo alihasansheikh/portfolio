@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDownRight, Globe } from "lucide-react";
 import ScrollVelocity from "@/components/ui/scroll-velocity";
+import { HeroOrnamentsBack, HeroOrnamentsFront, usePointer } from "@/components/HeroOrnaments";
 import Magnet from "@/components/ui/magnet";
 import type { SiteCopy } from "@/data/copy";
 
@@ -24,6 +25,7 @@ export default function Hero({
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-30%"]);
+  const pointer = usePointer();
 
   return (
     <section
@@ -97,6 +99,8 @@ export default function Hero({
         <p className="mt-4 text-sm font-medium short:mt-3">{hero.note}</p>
       </motion.div>
 
+      <HeroOrnamentsBack progress={scrollYProgress} pointer={pointer} />
+
       {/* photo */}
       <motion.div
         style={{ y: photoY }}
@@ -112,6 +116,8 @@ export default function Hero({
           className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 md:static md:translate-x-0"
         />
       </motion.div>
+
+      <HeroOrnamentsFront progress={scrollYProgress} pointer={pointer} />
 
       {/* running name; decorative, the h1 and the header already name the page */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-5 z-10 short:bottom-3 sm:bottom-10">

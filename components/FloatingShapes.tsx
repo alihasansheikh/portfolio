@@ -5,8 +5,9 @@ import { useEffect, useRef } from "react";
 // Floating 3D shapes down the page, below the hero: gems, rings, cubes, diamonds and
 // pyramids in tints of the site's blue, flat-shaded so each face catches the light.
 // They sit in the side margins, turn slowly, bob, and drift at their own depth as the
-// page scrolls. Three canvases give a sense of focus: far shapes small and soft, middle
-// shapes sharp, near shapes large and very soft.
+// page scrolls. Three depth layers give a sense of focus: far shapes small and soft, middle
+// shapes sharp, near shapes large and very soft. They sit above the sections but below
+// the top bar, its Services dropdown and the menu.
 //
 // Each shape is pinned to a section marked with data-shape-anchor="name", at a fraction
 // of that section's height, so they stay with their sections at any screen size.
@@ -371,5 +372,5 @@ export default function FloatingShapes() {
     };
   }, []);
 
-  return <div ref={box} aria-hidden className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" />;
+  return <div ref={box} aria-hidden className="pointer-events-none fixed inset-0 z-[25] overflow-hidden" />;
 }

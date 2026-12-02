@@ -3,14 +3,14 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDownRight, Globe } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import ScrollVelocity from "@/components/ui/scroll-velocity";
 import { HeroOrnamentsBack, HeroOrnamentsFront, usePointer } from "@/components/HeroOrnaments";
 import Magnet from "@/components/ui/magnet";
 import type { SiteCopy } from "@/data/copy";
 
-// Grey hero: cut-out photo in the middle, the location pill on the left, the promise on
-// the right, and the name running along the bottom faster as the page scrolls.
+// Grey hero: cut-out photo in the middle, the promise on the right, floating ornaments
+// around them, and the name running along the bottom faster as the page scrolls.
 export default function Hero({
   hero,
   header,
@@ -58,29 +58,11 @@ export default function Hero({
         </nav>
       </div>
 
-      {/* location pill, desktop */}
-      <motion.div
-        style={{ y: textY }}
-        className="absolute left-0 top-[44%] z-20 hidden items-center gap-6 rounded-r-full bg-ink py-5 pl-10 pr-4 text-[17px] leading-snug text-white lg:flex"
-      >
-        <p>
-          {hero.location_line_1}
-          <br />
-          {hero.location_line_2}
-        </p>
-        <span aria-hidden className="grid size-16 place-items-center rounded-full bg-[#99a0a1] text-ink">
-          <Globe className="size-8 motion-safe:animate-[spin_12s_linear_infinite]" strokeWidth={1.5} />
-        </span>
-      </motion.div>
-
       {/* promise */}
       <motion.div
         style={{ y: textY }}
         className="relative z-20 px-5 pt-3 short:pt-0 sm:px-12 md:absolute md:right-12 md:top-[24%] md:max-w-[29rem] md:px-0 md:pt-0"
       >
-        <p className="mb-3 text-sm font-medium short:mb-2 lg:hidden">
-          {hero.location_line_1} · {hero.location_line_2}
-        </p>
         <ArrowDownRight aria-hidden className="mb-6 hidden size-8 md:block" strokeWidth={1.6} />
         <h1 id="hero-title" className="text-[2rem] font-[450] leading-[1.12] tracking-[-0.015em] short:text-[1.7rem] sm:text-[2.4rem]">
           {hero.h1}

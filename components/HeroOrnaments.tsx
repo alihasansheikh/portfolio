@@ -75,7 +75,7 @@ export function HeroOrnamentsBack({ progress, pointer }: { progress: MotionValue
       <Ornament at="right-[22%] top-[11%] hidden md:block" d={0.5} t={7.5} r={[-2, 2]}>
         <Glass className="h-20 w-28" />
       </Ornament>
-      <Ornament at="left-[17%] top-[61%] hidden lg:block" d={0.25} t={10} r={[6, 2]}>
+      <Ornament at="left-[17%] top-[53%] hidden lg:block" d={0.25} t={10} r={[6, 2]}>
         <Glass className="size-28" />
       </Ornament>
       <Ornament at="right-[3%] top-[66%] hidden xl:block" d={0.6} t={8.5} r={[-5, -2]}>
@@ -114,7 +114,7 @@ export function HeroOrnamentsFront({ progress, pointer }: { progress: MotionValu
       </Ornament>
 
       {/* a job moving through its stages */}
-      <Ornament at="left-[4%] top-[60%] hidden lg:block" d={0.7} t={8} r={[1, 3]}>
+      <Ornament at="left-[4%] top-[50%] hidden lg:block" d={0.7} t={8} r={[1, 3]}>
         <div className={cn(SHADOW, "w-56 rounded-2xl bg-white p-4 text-ink")}>
           <p className="flex items-center justify-between text-[11px] font-semibold">
             <span>Job stages</span>

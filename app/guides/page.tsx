@@ -30,7 +30,7 @@ export default function GuidesIndex() {
   return (
     <MotionRoot>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <InnerHeader crumbs={[{ label: "Home", href: "/" }, { label: "Guides" }]}>
+      <InnerHeader crumbs={[{ label: "Home", href: "/" }, { label: "Guides" }]} current="/guides">
         <h1 className="mt-8 max-w-4xl text-[2.3rem] font-[450] leading-[1.08] tracking-[-0.025em] sm:text-[3.6rem]">
           Guides
         </h1>

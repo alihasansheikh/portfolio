@@ -29,7 +29,7 @@ export default function InnerHeader({
           {copy.header.mark}
         </a>
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex gap-1 lg:gap-2">
+          <ul className="flex gap-0.5 lg:gap-2">
             {links.map((l) => {
               const here = l.href === current;
               return (
@@ -40,7 +40,7 @@ export default function InnerHeader({
                   <a
                     href={l.to}
                     aria-current={here ? "page" : undefined}
-                    className="group relative inline-flex min-h-11 items-center px-2 lg:px-3"
+                    className="group relative inline-flex min-h-11 items-center whitespace-nowrap px-1.5 lg:px-3"
                   >
                     {l.label}
                     <span

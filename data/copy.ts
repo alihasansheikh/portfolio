@@ -155,6 +155,7 @@ export const copy: SiteCopy = {
     { label: "How it works", href: "#process" },
     { label: "About", href: "#about" },
     { label: "Prices", href: "/pricing" },
+    { label: "Guides", href: "/guides" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {

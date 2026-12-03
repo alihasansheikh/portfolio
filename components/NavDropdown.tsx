@@ -98,7 +98,7 @@ export default function NavDropdown({
         aria-controls={panelId}
         onClick={onClick}
         onKeyDown={onKeyDown}
-        className="group relative inline-flex min-h-11 items-center gap-1 px-2 lg:px-3"
+        className="group relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-1.5 lg:px-3"
       >
         {label}
         <ChevronDown

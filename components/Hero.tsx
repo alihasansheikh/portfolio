@@ -35,12 +35,12 @@ export default function Hero({
       className="on-stone relative isolate flex min-h-svh flex-col overflow-hidden bg-stone text-ink md:h-svh md:min-h-[760px]"
     >
       {/* top bar */}
-      <div className="relative z-30 flex items-center justify-between px-5 py-5 text-base font-medium short:py-3 sm:px-12 sm:py-8">
-        <a href="#top" className="inline-flex min-h-11 items-center">
+      <div className="relative z-30 flex items-center justify-between gap-4 px-5 py-5 text-base font-medium short:py-3 sm:px-12 sm:py-8">
+        <a href="#top" className="inline-flex min-h-11 shrink-0 items-center">
           {header.mark}
         </a>
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex gap-2">
+          <ul className="flex gap-0.5 lg:gap-2">
             {nav.map((item) => (
               <li key={item.href}>
                 {item.children ? (
@@ -48,7 +48,7 @@ export default function Hero({
                 ) : (
                 <a
                   href={item.href}
-                  className="group relative inline-flex min-h-11 items-center px-3"
+                  className="group relative inline-flex min-h-11 items-center whitespace-nowrap px-1.5 lg:px-3"
                 >
                   {item.label}
                   <span
